@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Chaw Thiri Paing | Portfolio</title>
+
+  <style>
+    /* =========================
+       Luxury Portfolio Theme
+       ========================= */
+    :root{
+      --bg:#ffffff;
+      --bg2:#f6fbf6;
+      --text:#103a20;
+      --muted:#3d6b4a;
+      --brand:#a9db87;
+      --brand2:#7fd3a1;
+
+      --border: rgba(0,0,0,0.06);
+      --card: rgba(255,255,255,0.82);
+
+      --shadowA: 0 30px 80px rgba(0,0,0,0.06);
+      --shadowB: 0 10px 25px rgba(0,0,0,0.04);
+      --ring: 0 0 0 4px rgba(169,219,135,.28);
+
+      --radius: 26px;
+    }
+
+    body.dark{
+      --bg:#0f1411;
+      --bg2:#111a14;
+      --text:#e7f5ea;
+      --muted:#b7d2c1;
+      --brand:#2f5f3c;
+      --brand2:#1f3f2a;
+
+      --border: rgba(255,255,255,0.06);
+      --card: rgba(20,25,22,0.85);
+
+      --shadowA: 0 40px 110px rgba(0,0,0,0.65);
+      --shadowB: 0 20px 45px rgba(0,0,0,0.45);
+      --ring: 0 0 0 4px rgba(47,95,60,.42);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 650px at 10% -10%, rgba(169,219,135,.26), transparent 55%),
+        radial-gradient(900px 520px at 92% 10%, rgba(127,211,161,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.8;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1120px, 92vw); margin:0 auto; }
+
+    /* progress bar */
+    .progress{
+      position:fixed;
+      top:0; left:0;
+      height:3px;
+      width:0%;
+      background: linear-gradient(90deg, var(--brand), var(--brand2));
+      z-index: 80;
+      opacity:.95;
+    }
+
+    /* hero */
+    header.hero{
+      position:relative;
+      padding: 92px 0 56px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(950px 450px at 15% 0%, rgba(255,255,255,.72), rgba(255,255,255,0) 60%),
+        linear-gradient(135deg, rgba(169,219,135,.40), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.0));
+    }
+    body.dark header.hero{
+      background:
+        radial-gradient(950px 450px at 15% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 60%),
+        linear-gradient(135deg, rgba(47,95,60,.22), transparent 55%),
+        linear-gradient(180deg, rgba(15,20,17,.95), rgba(15,20,17,.45));
+    }
+
+    .hero-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .brand-title h1{
+      margin:0;
+      letter-spacing: .12em;
+      font-weight: 900;
+      font-size: clamp(28px, 3.8vw, 48px);
+    }
+    .brand-title p{
+      margin:10px 0 0;
+      color: var(--muted);
+      font-weight: 750;
+    }
+    .brand-sub{
+      margin-top: 18px;
+      max-width: 60ch;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .top-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.70);
+      color: var(--text);
+      padding: 11px 15px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 850;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.06);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      user-select:none;
+      backdrop-filter: blur(10px);
+    }
+    body.dark .btn{ background: rgba(255,255,255,.06); }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 18px 45px rgba(0,0,0,.10); }
+    body.dark .btn:hover{ box-shadow: 0 22px 60px rgba(0,0,0,.55); }
+    .btn:focus{ outline:none; box-shadow: 0 10px 25px rgba(0,0,0,.06), var(--ring); }
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--text), rgba(16,58,32,.86));
+      color: var(--bg);
+      box-shadow: var(--shadowA), var(--shadowB);
+    }
+    body.dark .btn.primary{
+      background: linear-gradient(135deg, rgba(169,219,135,.95), rgba(47,95,60,.85));
+      color:#0f1411;
+    }
+
+    /* sticky nav */
+    .nav-wrap{
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,.58);
+      border-bottom: 1px solid var(--border);
+    }
+    body.dark .nav-wrap{
+      background: rgba(15,20,17,.58);
+    }
+
+    nav.top-nav{
+      padding: 12px 0;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    nav.top-nav a{
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.68);
+      font-weight: 850;
+      transition: transform .18s ease, box-shadow .22s ease, background .22s ease;
+      white-space:nowrap;
+    }
+    body.dark nav.top-nav a{ background: rgba(255,255,255,.06); }
+    nav.top-nav a:hover{ transform: translateY(-1px); box-shadow: 0 14px 35px rgba(0,0,0,.08); }
+    nav.top-nav a.active{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(169,219,135,.92), rgba(127,211,161,.52));
+      box-shadow: 0 18px 40px rgba(0,0,0,.08);
+    }
+    body.dark nav.top-nav a.active{
+      background: linear-gradient(135deg, rgba(47,95,60,.92), rgba(47,95,60,.52));
+      box-shadow: 0 22px 60px rgba(0,0,0,.55);
+    }
+
+    /* layout */
+    main{ padding: 34px 0 80px; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.28fr .72fr;
+      gap: 20px;
+      align-items:start;
+    }
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+      .nav-wrap{ position:relative; }
+    }
+
+    /* cards - luxury */
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      margin-bottom: 55px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadowA), var(--shadowB);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow:
+        0 40px 100px rgba(0,0,0,.09),
+        0 15px 40px rgba(0,0,0,.06);
+    }
+    body.dark .card:hover{
+      box-shadow:
+        0 44px 120px rgba(0,0,0,.70),
+        0 22px 55px rgba(0,0,0,.48);
+    }
+
+    .card h2{
+      margin:0 0 16px;
+      font-size: 20px;
+      letter-spacing: .02em;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .card h2::before{
+      content:"";
+      width:10px; height:10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 7px rgba(169,219,135,.14);
+      flex:0 0 auto;
+    }
+    body.dark .card h2::before{
+      box-shadow: 0 0 0 7px rgba(47,95,60,.22);
+    }
+    .card h3{
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    /* elegant separators between main cards */
+    .left-col .card:not(:last-child)::after{
+      content:"";
+      display:block;
+      margin-top: 42px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(0,0,0,0.06), transparent);
+    }
+    body.dark .left-col .card:not(:last-child)::after{
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.12), transparent);
+    }
+
+    /* about */
+    .about-wrap{
+      display:flex;
+      gap: 18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .avatar{
+      width: 172px;
+      height: 172px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,.72);
+      box-shadow: 0 18px 55px rgba(0,0,0,.12);
+      background:#fff;
+      flex: 0 0 auto;
+    }
+    body.dark .avatar{
+      border-color: rgba(255,255,255,.10);
+      background:#0f1411;
+      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+    }
+    .about-text{ flex: 1 1 340px; min-width: 260px; }
+
+    .meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.66);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      color: var(--text);
+      transition: transform .15s ease;
+      backdrop-filter: blur(10px);
+    }
+    body.dark .pill{ background: rgba(255,255,255,.06); }
+    .pill:hover{ transform: translateY(-1px); }
+
+    /* lists */
+    ul.clean, ol.clean{ margin: 10px 0 0; padding-left: 18px; }
+    ul.clean li, ol.clean li{ margin: 7px 0; }
+    .muted{ color: var(--muted); font-weight: 650; }
+    .small{ font-size: 13px; }
+
+    /* project cards inside projects section */
+    .proj-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px){ .proj-grid{ grid-template-columns: 1fr; } }
+    .proj{
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.62);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 35px rgba(0,0,0,.06);
+    }
+    body.dark .proj{ background: rgba(255,255,255,.06); box-shadow: 0 22px 55px rgba(0,0,0,.45); }
+    .proj h4{ margin:0 0 8px; font-size: 15px; }
+    .tags{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top: 10px;
+    }
+    .tag{
+      font-size: 12px;
+      font-weight: 850;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.64);
+    }
+    body.dark .tag{ background: rgba(255,255,255,.06); }
+
+    /* buttons row */
+    .row{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    /* images grid + lightbox */
+    .img-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .img-grid img{
+      width:100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 55px rgba(0,0,0,.10);
+      cursor:pointer;
+    }
+    body.dark .img-grid img{ box-shadow: 0 22px 70px rgba(0,0,0,.55); }
+    @media (max-width: 700px){
+      .img-grid{ grid-template-columns: 1fr; }
+      .img-grid img{ height: 240px; }
+    }
+
+    .lightbox{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.58);
+      z-index: 90;
+      padding: 18px;
+    }
+    .lightbox.open{ display:grid; }
+    .lightbox img{
+      max-width:min(980px, 94vw);
+      max-height: 86vh;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.25);
+      box-shadow: 0 30px 90px rgba(0,0,0,.40);
+    }
+    .lightbox .hint{
+      margin-top: 10px;
+      color:#fff;
+      font-weight: 800;
+      opacity:.92;
+      text-align:center;
+    }
+
+    /* footer */
+    footer{
+      padding: 26px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align:center;
+    }
+
+    /* back to top */
+    #toTop{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.72);
+      color: var(--text);
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 18px 55px rgba(0,0,0,.10);
+      font-weight: 1000;
+      transition: transform .18s ease;
+      z-index: 85;
+      backdrop-filter: blur(12px);
+    }
+    body.dark #toTop{ background: rgba(255,255,255,.06); box-shadow: 0 22px 70px rgba(0,0,0,.55); }
+    #toTop:hover{ transform: translateY(-3px); }
+
+    /* toast */
+    .toast{
+      display:none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.66);
+      font-weight: 850;
+      backdrop-filter: blur(12px);
+    }
+    body.dark .toast{ background: rgba(255,255,255,.06); }
+
+    /* reveal */
+    .reveal{
+      opacity:0;
+      transform: translateY(12px);
+      transition: opacity .9s ease, transform .9s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.is-show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    @keyframes floaty{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-4px);} }
+    .floaty{ animation: floaty 3.8s ease-in-out infinite; }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div>
+      <img id="lightboxImg" alt="preview" />
+      <div class="hint">クリック / ESC で閉じる</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand-title">
+          <h1>CHAW THIRI PAING</h1>
+          <p>System Engineer </p>
+          <div class="brand-sub">
+            学習を継続しながら、チームで成果を出せるエンジニアを目指しています。
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">Theme</button>
+          <a class="btn primary" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#about">紹介</a>
+        <a href="#education">学習</a>
+        <a href="#projects">頑張ったこと</a>
+        <a href="#experience">Experience</a>
+        <a href="#goals">将来</a>
+        <a href="#contact">連絡先</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <div class="container grid">
+
+      <!-- Left -->
+      <div class="left-col">
+
+        <section id="about" class="card">
+          <h2>紹介</h2>
+          <div class="about-wrap">
+            <!-- ここはあなたの画像に差し替え -->
+            <img class="avatar" src="img/chawpaing.png" alt="Profile photo" />
+            <div class="about-text">
+              <p id="introText">
+                現在、ECCコンピューター専門学校でシステムエンジニアを目指して勉強しています。
+                ミャンマーの大学では情報科学を3年間学び、2023年9月に来日しました。
+                京都外国語大学で約1年半、日本語を勉強した後、現在は大阪で専門的なIT技術を学んでいます。
+                将来は日本のIT業界で活躍することが目標です。
+              </p>
+
+              <div class="meta">
+                <span class="pill">Web / System Engineer</span>
+                <span class="pill">Japan (Since Sep 2023)</span>
+                <span class="pill">Motivation: Grow & Build</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" class="card">
+          <h2>学習</h2>
+          <ol class="clean">
+            <ul>Family Private High School</ul>
+            <li>University of Technology (Yatanarpon Cyber City)</li>
+            <li>京都外国語大学</li>
+            <li>ECCコンピューター専門学校</li>
+          </ol>
+        </section>
+
+        <section id="projects" class="card">
+          <h2>Experience（行事・運営）</h2>
+
+          <h3>地球祭（文化祭）｜ミャンマー料理の販売（グループリーダー）</h3>
+          <p>
+            学校の地球祭において、私はグループリーダーとしてクラスメイトと共に
+            ミャンマーの伝統料理を販売するお店を企画・運営しました。
+          </p>
+           <p class="muted small">▶ リーダーシップ / チーム運営 / 課題解決</p>
+
+          <hr style="border:none;border-top:1px solid var(--border); margin:18px 0;">
+
+          <h3>スポーツ大会｜チーム活動</h3>
+          <p>
+            学校のスポーツ大会にクラスメイトと参加し、チームとして目標に向かって協力する経験を積みました。
+            </p>
+          <p class="muted small">▶ 協調性 / コミュニケーション / チームワーク</p>
+
+          <div class="img-grid" aria-label="Event photos">
+            
+            <img src="img/chikyuu1.jpg" alt="地球祭の写真" loading="lazy" />
+            <img src="img/sport.jpg" alt="スポーツ大会の写真" loading="lazy" />
+          </div>
+
+          <p class="muted small" style="margin-top:12px;">
+            
+          </p>
+        </section>
+
+
+            
+          <h2>頑張ったこと</h2>
+
+          <h3>HTMLウェブサイト作成のプロジェクト</h3>
+          <p>
+            大学二年生の時、6人のグループでHTMLのプロジェクトをやったことがあります。<br>
+            「私たちの世界を守ろう」というテーマで、世界で困っている所の人たちを助けるようなウェブサイトを制作しました。<br>
+            そのプロジェクトで大学のプロジェクト大会で優勝しました。
+          </p>
+
+          <div class="proj-grid" aria-label="Project cards">
+            <div class="proj">
+              <h4>Project 01：世界を守ろう（2019年）（受賞）</h4>
+              
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Teamwork</span>
+              </div>
+              <div class="muted small" style="margin-top:10px;">
+                
+              </div>
+            </div>
+
+           
+            
+
+            <div class="proj">
+              <h4>Project 02：心の安らぎ(2026年)</h4>
+              
+              <div class="tags">
+                <span class="tag">Javascript </span>
+                <span class="tag">CSS</span>
+                <span class="tag">HTML</span>
+              </div>
+              <div class="muted small" style="margin-top:10px;">
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:16px;">
+            <button class="btn" type="button" id="addProjectBtn">＋ </button>
+          </div>
+          <a href="https://chawpaing7-J.github.io/whispermind/" target="_blank">
+  WhisperMind Live Demo
+</a>
+          <div id="projectList" style="margin-top:12px;"></div>
+        </section>
+
+        <section id="goals" class="card">
+          <h2>将来にチャレンジしたいこと</h2>
+          <ul class="clean">
+            <li>
+              <strong>ウェブサイト作成：</strong><br>
+              世界各国の色々な人のために、誰でも簡単に使えるボランティア活動のウェブサイトを作成したいと思います。
+            </li>
+            <li style="margin-top:12px;">
+              <strong>アプリの制作：</strong><br>
+              戦争の影響で学校に行けない子供たちのために、どこでも、いつでも勉強できるアプリを作ってチャレンジしたいです。
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- Right -->
+      <aside class="right-col">
+
+        <section class="card">
+          <h2>技術スタック</h2>
+          <ul class="clean">
+            <li><strong>Frontend：</strong>HTML / CSS / JavaScript</li>
+            <li><strong>Backend：</strong>Java（学習中）</li>
+            <li><strong>Database：</strong>MySQL（基礎）</li>
+            <li><strong>Tools：</strong>VS Code / Eclipse （学習中）</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>資格・学習目標</h2>
+          <h3>目指している資格</h3>
+          <ul class="clean">
+            <li>JLPT N1</li>
+            <li>TOEIC</li>
+            <li>基本情報技術者試験</li>
+            <li>JavaでのWebアプリ開発に慣れる</li>
+            <li>ボランティア活動</li>
+            </ul>
+        </section>
+
+        <section id="contact" class="card">
+          <h2>連絡先</h2>
+          <p>メール：<span id="emailText"><strong>chawpaing7@gmail.com</strong></span></p>
+
+          <div class="row">
+            <button class="btn primary" id="copyEmail" type="button">メールをコピー</button>
+            <a class="btn" href="mailto:chawpaing7@gmail.com">メール送信</a>
+          </div>
+
+          <div id="copyMsg" class="toast" role="status" aria-live="polite">コピーしました ✅</div>
+
+          <hr style="border:none;border-top:1px solid var(--border); margin:16px 0;">
+
+          
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Chaw Thiri Paing. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const href = a.getAttribute("href");
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Back to top
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", () => {
+      toTop.style.display = window.scrollY > 450 ? "block" : "none";
+    }, { passive:true });
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Scroll progress
+    const progress = document.getElementById("progress");
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+      progress.style.width = (scrolled * 100).toFixed(2) + "%";
+    };
+    window.addEventListener("scroll", onScroll, { passive:true });
+    onScroll();
+
+    // Theme toggle + save + icon
+    const themeBtn = document.getElementById("themeBtn");
+    const setThemeIcon = () => {
+      const isDark = document.body.classList.contains("dark");
+      themeBtn.innerHTML = isDark ? "☀️ Light" : "🌙 Dark";
+    };
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") document.body.classList.add("dark");
+    setThemeIcon();
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+      setThemeIcon();
+    });
+
+    // Copy email
+    const copyBtn = document.getElementById("copyEmail");
+    const email = document.getElementById("emailText")?.textContent?.trim();
+    const copyMsg = document.getElementById("copyMsg");
+    copyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email || "");
+        copyMsg.style.display = "block";
+        setTimeout(() => copyMsg.style.display = "none", 1500);
+      } catch (e) {
+        alert("コピーできませんでした。手動でコピーしてください。");
+      }
+    });
+
+    // Active nav link
+    const navLinks = Array.from(document.querySelectorAll('nav.top-nav a[href^="#"]'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    const setActive = () => {
+      const y = window.scrollY + 130;
+      let current = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.offsetTop <= y) current = sec.id;
+      }
+      navLinks.forEach(a => {
+        const id = a.getAttribute("href")?.slice(1);
+        a.classList.toggle("active", id === current);
+      });
+    };
+    window.addEventListener("scroll", setActive, { passive:true });
+    setActive();
+
+    // Reveal + intro floaty
+    const revealTargets = document.querySelectorAll(".card, .hero .brand-title, .hero .top-actions");
+    revealTargets.forEach(el => el.classList.add("reveal"));
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-show");
+
+        if (e.target.id === "about") {
+          const introText = document.getElementById("introText");
+          if (introText) setTimeout(() => introText.classList.add("floaty"), 900);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(".card").forEach(el => io.observe(el));
+    document.querySelectorAll(".hero .brand-title, .hero .top-actions").forEach(el => io.observe(el));
+
+    // Lightbox for images
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    const openLightbox = (src, alt) => {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || "preview";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    };
+    const closeLightbox = () => {
+      lightbox?.classList.remove("open");
+      lightbox?.setAttribute("aria-hidden", "true");
+      if (lightboxImg) lightboxImg.src = "";
+    };
+
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest(".img-grid img");
+      if (img) openLightbox(img.getAttribute("src"), img.getAttribute("alt"));
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Add sample project card
+    const addProjectBtn = document.getElementById("addProjectBtn");
+    const projectList = document.getElementById("projectList");
+    let projectCount = 0;
+
+    addProjectBtn?.addEventListener("click", () => {
+      projectCount++;
+      const div = document.createElement("div");
+      div.className = "proj";
+      div.style.marginTop = "12px";
+      div.innerHTML = `
+        <h4>追加プロジェクト（サンプル） #${projectCount}</h4>
+        <div class="muted small">使用技術 / 工夫した点 / URL（GitHub・デモ）を書けます。</div>
+        <div class="tags" style="margin-top:10px;">
+          <span class="tag">Tech</span>
+          <span class="tag">UI</span>
+          <span class="tag">Demo</span>
+        </div>
+      `;
+      projectList?.appendChild(div);
+    });
+  </script>
+</body>
+</html>
